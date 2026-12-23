@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: deployflow-backend
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: deployflow-backend
+
+  template:
+    metadata:
+      labels:
+        app: deployflow-backend
+
+    spec:
+      containers:
+        - name: deployflow-backend
+          image: deployflow-backend:v1
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
