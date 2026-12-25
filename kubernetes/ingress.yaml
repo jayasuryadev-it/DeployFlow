@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: my-first-app-ingress
+  namespace: deployflow-apps
+
+spec:
+  ingressClassName: traefik
+
+  rules:
+    - host: my-first-app.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: my-first-app-service
+                port:
+                  number: 80

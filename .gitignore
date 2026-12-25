@@ -1,15 +1,54 @@
-# Python virtual environment
+# Python virtual environments
 .venv/
+venv/
+env/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
 
 # Environment variables
 .env
+.env.*
+!.env.example
+
+# AWS credentials
+.aws/
+credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Kubernetes credentials
+.kube/
+kubeconfig
+kubeconfig.yaml
+
+# Frontend dependencies and builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
 
 # Logs
 *.log
+logs/
 
-# AWS private keys
-*.pem
+# Temporary files
+*.tmp
+*.temp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Test coverage
+coverage/
+.coverage
